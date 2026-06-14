@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="可交互的个人旅行地图，用来记录地点、照片、旅游时间和古迹历史时段。"
+    />
+    <title>旅行地图 | 你的名字</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="map.css" />
+  </head>
+  <body class="map-page">
+    <header class="site-header">
+      <a class="brand" href="index.html">你的名字</a>
+      <nav class="site-nav" aria-label="主要导航">
+        <a href="index.html#about">关于</a>
+        <a href="index.html#projects">项目</a>
+        <a href="map.html" aria-current="page">旅行地图</a>
+        <a href="index.html#contact">联系</a>
+      </nav>
+    </header>
+
+    <main class="map-shell">
+      <section class="map-intro" aria-labelledby="map-title">
+        <p class="eyebrow">Travel Atlas</p>
+        <h1 id="map-title">旅行地图</h1>
+        <p>
+          以 OpenStreetMap 为底图，标记旅途中遇见的古迹、城市和风景。
+          点击地图上的朱砂印记，可以查看照片、旅游时间和未来时间轴可用的历史参数。
+        </p>
+      </section>
+
+      <section class="atlas-layout" aria-label="交互式旅行地图">
+        <aside class="place-panel" aria-live="polite">
+          <p class="panel-kicker">当前地点</p>
+          <h2 id="place-name"></h2>
+          <p id="place-summary"></p>
+
+          <dl class="place-meta">
+            <div>
+              <dt>旅游时间</dt>
+              <dd id="travel-time"></dd>
+            </div>
+            <div>
+              <dt>古迹时段</dt>
+              <dd id="history-period"></dd>
+            </div>
+            <div>
+              <dt>时间轴参数</dt>
+              <dd id="timeline-range"></dd>
+            </div>
+          </dl>
+
+          <figure class="travel-photo">
+            <img id="place-photo" alt="" />
+            <figcaption id="photo-caption"></figcaption>
+          </figure>
+
+          <div class="note-block">
+            <h3>旅行记录</h3>
+            <p id="place-note"></p>
+          </div>
+        </aside>
+
+        <div class="map-stage">
+          <div class="map-frame">
+            <div id="travel-map" aria-label="OpenStreetMap 旅行地图"></div>
+            <div class="map-legend">
+              <span class="seal-dot"></span>
+              <span>朱印为已记录地点，可缩放、拖拽并切换底图</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="map.js"></script>
+  </body>
+</html>

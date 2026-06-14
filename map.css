@@ -1,0 +1,351 @@
+:root {
+  --parchment: #efe0bd;
+  --parchment-deep: #d7bd88;
+  --ink-brush: #2b2019;
+  --ink-soft: #5f4b38;
+  --cinnabar: #a83224;
+  --lapis: #254761;
+  --malachite: #3f6c54;
+}
+
+.map-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(90deg, rgba(80, 50, 27, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(80, 50, 27, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 14% 8%, rgba(168, 50, 36, 0.16), transparent 24%),
+    radial-gradient(circle at 92% 18%, rgba(37, 71, 97, 0.16), transparent 26%),
+    linear-gradient(135deg, #f2e4c2 0%, #e7d4a8 46%, #d9c08b 100%);
+  background-size: 36px 36px, 36px 36px, auto, auto, auto;
+  color: var(--ink-brush);
+}
+
+.map-page .site-header {
+  position: sticky;
+  background:
+    linear-gradient(90deg, rgba(239, 224, 189, 0.9), rgba(247, 238, 216, 0.84)),
+    rgba(239, 224, 189, 0.88);
+  border-bottom-color: rgba(80, 50, 27, 0.2);
+}
+
+.map-shell {
+  padding: 52px clamp(16px, 4vw, 48px) 48px;
+}
+
+.map-intro {
+  position: relative;
+  max-width: 980px;
+  margin-bottom: 30px;
+}
+
+.map-intro::after {
+  content: "";
+  position: absolute;
+  right: clamp(0px, 7vw, 72px);
+  bottom: -8px;
+  width: 82px;
+  height: 82px;
+  border: 6px double rgba(168, 50, 36, 0.72);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  opacity: 0.78;
+}
+
+.map-intro .eyebrow,
+.panel-kicker {
+  color: var(--cinnabar);
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.12em;
+}
+
+.map-intro h1 {
+  max-width: none;
+  margin-bottom: 16px;
+  color: var(--ink-brush);
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 800;
+  text-shadow: 0 2px 0 rgba(255, 248, 226, 0.7);
+}
+
+.map-intro p:not(.eyebrow) {
+  max-width: 760px;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+}
+
+.atlas-layout {
+  min-height: 700px;
+  display: grid;
+  grid-template-columns: minmax(310px, 390px) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.place-panel,
+.map-stage {
+  border: 1px solid rgba(89, 59, 31, 0.26);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(255, 252, 238, 0.58), rgba(255, 246, 220, 0.28)),
+    var(--parchment);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 250, 232, 0.62),
+    0 24px 60px rgba(50, 31, 18, 0.18);
+}
+
+.place-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.place-panel::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(168, 50, 36, 0.24);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.panel-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.place-panel h2 {
+  margin: 0;
+  color: var(--ink-brush);
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.55rem);
+  line-height: 1.08;
+}
+
+.place-panel p {
+  color: var(--ink-soft);
+}
+
+.place-meta {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.place-meta div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(89, 59, 31, 0.2);
+}
+
+.place-meta dt {
+  color: #785f42;
+  font-size: 0.88rem;
+}
+
+.place-meta dd {
+  margin: 0;
+  color: var(--ink-brush);
+  font-weight: 750;
+}
+
+.travel-photo {
+  margin: 0;
+}
+
+.travel-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: block;
+  object-fit: cover;
+  border: 8px solid rgba(255, 247, 221, 0.82);
+  border-radius: 6px;
+  background: #d9c08b;
+  filter: sepia(0.18) saturate(0.88) contrast(0.98);
+  box-shadow: 0 10px 24px rgba(50, 31, 18, 0.16);
+}
+
+.travel-photo figcaption {
+  margin-top: 8px;
+  color: #785f42;
+  font-size: 0.88rem;
+}
+
+.note-block {
+  padding-top: 4px;
+}
+
+.note-block h3 {
+  margin-bottom: 8px;
+  color: var(--lapis);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.map-stage {
+  min-width: 0;
+  padding: 14px;
+}
+
+.map-frame {
+  position: relative;
+  height: 100%;
+  min-height: 700px;
+  overflow: hidden;
+  border: 1px solid rgba(60, 37, 22, 0.32);
+  border-radius: 8px;
+  background: #d6c18e;
+}
+
+#travel-map {
+  width: 100%;
+  height: 100%;
+  min-height: 700px;
+  background: #d6c18e;
+}
+
+.map-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 410;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(70, 43, 24, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70, 43, 24, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(54, 30, 18, 0.18));
+  background-size: 30px 30px, 30px 30px, auto;
+  mix-blend-mode: multiply;
+}
+
+.map-legend {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 420;
+  max-width: min(360px, calc(100% - 36px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(89, 59, 31, 0.24);
+  border-radius: 8px;
+  background: rgba(255, 247, 221, 0.9);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  box-shadow: 0 12px 28px rgba(50, 31, 18, 0.16);
+}
+
+.seal-dot {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--cinnabar);
+  box-shadow: inset 0 0 0 3px rgba(255, 232, 202, 0.44);
+}
+
+.leaflet-container {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #d6c18e;
+}
+
+.leaflet-tile-pane {
+  filter: sepia(0.52) saturate(0.76) contrast(0.95) brightness(1.04);
+}
+
+.leaflet-control-layers,
+.leaflet-control-zoom a,
+.leaflet-control-attribution {
+  border-color: rgba(89, 59, 31, 0.24) !important;
+  background: rgba(255, 247, 221, 0.9) !important;
+  color: var(--ink-brush) !important;
+}
+
+.leaflet-control-layers-toggle {
+  filter: sepia(0.6) saturate(0.8);
+}
+
+.atlas-marker {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255, 238, 202, 0.88);
+  border-radius: 50% 50% 50% 10px;
+  background: var(--cinnabar);
+  color: #fff8e4;
+  transform: rotate(-45deg);
+  box-shadow:
+    0 12px 22px rgba(67, 28, 20, 0.35),
+    inset 0 0 0 4px rgba(255, 232, 202, 0.18);
+}
+
+.atlas-marker span {
+  transform: rotate(45deg);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.atlas-marker.is-active {
+  background: var(--malachite);
+  outline: 5px solid rgba(63, 108, 84, 0.24);
+}
+
+.leaflet-tooltip.atlas-tooltip {
+  border: 1px solid rgba(89, 59, 31, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 247, 221, 0.92);
+  color: var(--ink-brush);
+  box-shadow: 0 8px 18px rgba(50, 31, 18, 0.14);
+  font-weight: 750;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #fff3cd;
+  color: var(--ink-brush);
+}
+
+@media (max-width: 960px) {
+  .atlas-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .place-panel {
+    order: 2;
+  }
+
+  .map-frame,
+  #travel-map {
+    min-height: 560px;
+  }
+}
+
+@media (max-width: 560px) {
+  .map-shell {
+    padding-inline: 12px;
+  }
+
+  .place-panel {
+    padding: 18px;
+  }
+
+  .place-meta div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .map-frame,
+  #travel-map {
+    min-height: 520px;
+  }
+}
