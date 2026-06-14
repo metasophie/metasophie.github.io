@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="一个适合发布到 GitHub Pages 的个人网站。"
+    />
+    <title>你的名字 | 个人网站</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <a class="brand" href="#top">你的名字</a>
+      <nav class="site-nav" aria-label="主要导航">
+        <a href="#about">关于</a>
+        <a href="#projects">项目</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">个人主页 / Portfolio</p>
+          <h1 id="hero-title">你好，我是你的名字。</h1>
+          <p class="hero-copy">
+            我关注产品、技术与创作，喜欢把复杂想法整理成清楚、可执行的作品。
+            这里可以放你的简介、作品集、学习记录或博客入口。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">查看项目</a>
+            <a class="button secondary" href="#contact">联系我</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about-section" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">关于我</h2>
+        </div>
+        <div class="about-grid">
+          <p>
+            把这里改成你的真实介绍：你是谁、正在学习或从事什么、擅长什么、
+            想通过这个网站展示什么。
+          </p>
+          <ul class="facts">
+            <li><span>位置</span>中国 / 可远程协作</li>
+            <li><span>方向</span>Web、数据、设计或你的专业</li>
+            <li><span>状态</span>正在寻找实习、合作或新机会</li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        class="section projects-section"
+        id="projects"
+        aria-labelledby="projects-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Selected Work</p>
+          <h2 id="projects-title">精选项目</h2>
+        </div>
+        <div class="project-list">
+          <article class="project-card">
+            <div>
+              <p class="project-type">网站 / 应用</p>
+              <h3>项目名称一</h3>
+              <p>
+                用一两句话介绍项目目标、你负责的部分，以及它解决了什么问题。
+              </p>
+            </div>
+            <a href="#" aria-label="查看项目名称一">查看</a>
+          </article>
+          <article class="project-card">
+            <div>
+              <p class="project-type">研究 / 笔记</p>
+              <h3>项目名称二</h3>
+              <p>
+                可以放课程作品、开源项目、论文笔记、设计案例或个人实验。
+              </p>
+            </div>
+            <a href="#" aria-label="查看项目名称二">查看</a>
+          </article>
+          <article class="project-card">
+            <div>
+              <p class="project-type">作品集</p>
+              <h3>项目名称三</h3>
+              <p>
+                如果暂时没有项目，可以先放学习记录、技能路线或正在做的计划。
+              </p>
+            </div>
+            <a href="#" aria-label="查看项目名称三">查看</a>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="section contact-section"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">联系我</h2>
+        </div>
+        <div class="contact-panel">
+          <p>
+            欢迎通过邮箱、GitHub 或社交平台联系我。把下面的链接改成你的真实账号即可。
+          </p>
+          <div class="contact-links">
+            <a href="mailto:you@example.com">you@example.com</a>
+            <a href="https://github.com/yourname">GitHub</a>
+            <a href="https://www.linkedin.com/">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© <span id="year"></span> 你的名字</span>
+      <a href="#top">回到顶部</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
